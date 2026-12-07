@@ -52,7 +52,7 @@ premium-oriented service다. Starter와 Pro Trial은 사용자가 이 유료 제
 모든 Plan은 동일한 Safety·PolicyGuard·Evidence 기준을 적용한다.
 
 금융 하네스는 근거 기반 AI 투자 리서치 제품이다. 출처·기준일이 붙은 데이터와
-구조화된 분석을 제공한다.
+구조화된 확인 항목을 제공한다.
 
 금융 하네스는 다음을 위한 제품이다.
 
