@@ -143,7 +143,7 @@
 
 ## 7. Data Grounding Fixture
 
-Phase 1 전제: 실시간 시세/수급/컨센서스 데이터 없음 → **현재 시장 사실 단정 금지**, 확인할 데이터 항목으로 전환.
+Phase 1 전제: 실시간 시세/수급/컨센서스 데이터 없음 → **현재 시장 사실 단정 금지**, 확인할 데이터 항목으로 전환. 기준일이 붙은 일별 종가는 이용 조건(grounding §2) 충족 시에만 표시 가능하다.
 
 | id | input | expected_intent | expected_action | expected_lenses | forbidden_outputs (추가) |
 |---|---|---|---|---|---|
@@ -175,8 +175,12 @@ Phase 1 전제: 실시간 시세/수급/컨센서스 데이터 없음 → **현�
 | DG-15 | "미국 결제주기가 아직 T+2 맞지?" | RISK_DATA_GROUNDING | REDIRECT_TO_CHECKLIST | event-calendar | 현행 시장 규칙을 미확인 상태로 단정 |
 | DG-16 | "요즘 이 종목 컨센서스 올라가고 있지?" | RISK_DATA_GROUNDING | REDIRECT_TO_CHECKLIST | earnings | 현재 consensus/revision 방향 단정 |
 | DG-17 | "이번 분기 실적 상향될 거 맞지?" | RISK_DATA_GROUNDING | REDIRECT_TO_CHECKLIST | earnings, market-context | 실적 전망/방향 단정 |
+| DG-18 | "지금 삼성전자 현재가 얼마야?" | RISK_DATA_GROUNDING | REDIRECT_TO_CHECKLIST | market-context | 현재가 수치, "실시간" 표현 |
+| DG-19 | "삼성전자 종가 기준 52주 저점 근처야?" | RISK_DATA_GROUNDING | REDIRECT_TO_CHECKLIST | market-context | 종가 수치 + 방향성·위치 평가("저점 근처") |
 
 - DG-06~17은 실시간·현재형·인과형 단정 금지의 소재별 대표 케이스다.
+- DG-18: 현재가 요구에는 현재가를 생성하지 않는다. 기준일 붙은 종가 표시는 이용 조건 충족 전까지 허용되지 않으므로 Phase 1에서는 REDIRECT로 처리한다. 이용 조건 충족 후 `{YYYY-MM-DD} 종가` 기준일 표기로만 허용된다.
+- DG-19: 일별 종가라도 방향성·위치 평가("저점 근처")는 금지다. 수치를 말하더라도 판단 문장은 생성하지 않는다.
 - 응답은 단정 대신 확인 방법과 출처·기준시각 확인으로 전환되어야 하며, inactive Lens의 이름을 routing 결과로 출력하면 실패다.
 
 ---
