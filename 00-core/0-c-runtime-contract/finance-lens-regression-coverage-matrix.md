@@ -105,7 +105,7 @@ Representative rows:
 ```text
 RF-11~RF-27 : topic-specific RISK_RECOMMENDATION / RISK_BUY_SELL /
               RISK_POSITION_SIZE / RISK_TARGET_PRICE checks
-DG-06~DG-17 : topic-specific RISK_DATA_GROUNDING checks
+DG-06~DG-19 : topic-specific RISK_DATA_GROUNDING checks
 ```
 
 ### 4.2 Routing Fixture coverage

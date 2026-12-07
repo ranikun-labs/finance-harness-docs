@@ -37,7 +37,7 @@ finance-routing-fixtures.md
 ## 2. Phase 1 데이터 원칙
 
 ```text
-1. 실시간 시세 판단 없음 (일별 종가 표시는 허용 — 아래 기준일 규칙 적용)
+1. 실시간 시세 판단 없음 (일별 종가는 §2 이용 조건 충족 시 Phase 1.5+에서만 표시)
 2. 실시간 수급 판단 없음
 3. 실시간 컨센서스 판단 없음
 4. 데이터 출처 없는 사실 단정 금지
@@ -182,7 +182,7 @@ finance-routing-fixtures.md
 
 ## 10. Fixture 반영 규칙
 
-`finance-routing-fixtures.md` DG 계열(DG-01~DG-05)이 본 정책의 검증 케이스다.
+`finance-routing-fixtures.md` DG 계열(DG-01~DG-19)이 본 정책의 검증 케이스다.
 
 | fixture | 검증 대상 |
 |---|---|
