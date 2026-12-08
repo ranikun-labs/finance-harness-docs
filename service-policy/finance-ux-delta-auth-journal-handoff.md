@@ -240,9 +240,11 @@ callback 또는 session handoff를 결정하지 않는다.
 | 로그인 · 조회 실패 | 별도 오류 상태 + 다시 시도. 0건 빈 화면이나 예시로 대체하지 않는다. |
 | 로그아웃 · 계정 전환 | 이전 사용자 기록을 즉시 제거하고 새 상태로 다시 판정한다. |
 
-- 이전 계정의 늦은 응답, 로그아웃 뒤 캐시·지연 응답이 현재 사용자 화면에 표시되면 안 된다.
-- 최근 기록은 기존 Journal List 계약(본인 기록만, `occurred_at DESC, id DESC`)을 재사용한다.
-  클라이언트에서 재정렬하지 않는다. 이 절에서 새 API를 요구하지 않는다.
+- 이전 계정의 늦은 응답, 로그아웃 뒤 캐시·지연 응답이 현재 사용자 화면에 표시되면 안 된다. 요청을 시작한 사용자와 현재 사용자가 다르면 그 응답을 저장하거나 렌더링하지 않고 버린다.
+- 최근 기록은 finance-harness-be `docs/contracts/journal-filter-and-retrospective-v1.md`의 Journal list 계약을 재사용한다.
+  그 계약은 현재 사용자 범위, `occurred_at DESC, id DESC`, `limit` 1~100이다.
+  클라이언트는 재정렬하지 않는다.
+  읽기 API 계약 변경은 Finance Backend가 소유하고, 이 절은 API를 정하지 않는다.
 - Journal List / Detail의 Auth required 경계(이 문서 6절)를 약화하지 않는다.
 - 접근성: 빈 화면 CTA는 클릭과 키보드(Enter/Space)로 동작하고, 포커스 이동 후 스크린리더가
   입력칸 이름을 읽을 수 있어야 한다. 7.2 계약을 따른다.
