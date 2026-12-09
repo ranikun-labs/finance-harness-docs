@@ -225,6 +225,35 @@ protocol은 Shared Identity와 FE integration contract가 소유한다.
 이 문서는 cookie/bearer, issuer, audience, JWKS, OAuth callback, provider, Capacitor
 callback 또는 session handoff를 결정하지 않는다.
 
+## 6A. Home (/app) recent records and Review Start
+
+`/app` 홈은 Review Start를 소유하며, 최근 기록 영역은 보조 정보다. 이 절은 화면 상태와
+사용자 행동만 정하며 API·저장 구조·인증 protocol은 정하지 않는다.
+이 절은 새 API, 백엔드 변경, 새 인증 정책·Token Refresh 방식을 요구하지 않으며, Shared Identity·Finance 인증 계약에 이미 정의된 내용은 복제하지 않고 참조한다.
+
+| 상태 | 화면 |
+| --- | --- |
+| 인증 상태 확인 중 | 기록 영역 자리만 유지(로딩 표시). 예시 기록·개인 기록·빈 화면을 먼저 보여주지 않는다. |
+| Guest | 예시 기록 + 예시 안내 문구 유지. 예시 기록은 체험용 표시 데이터이며, 클릭·탭으로 상세 화면에 이동하지 않는다. 링크·버튼·클릭 가능한 카드처럼 보이게 만들지 않는다. 본인 기록처럼 보이지 않게 한다. |
+| 로그인 · 조회 중 | 로딩 표시. 예시 데이터를 보여주지 않는다. |
+| 로그인 · 0건 | 빈 화면. [검토 시작] CTA는 질문 입력칸으로 포커스를 옮긴다(입력 오류를 띄우지 않는다). |
+| 로그인 · 1건 이상 | 본인 최근 Journal 최대 2건, 서버가 준 순서 그대로. |
+| 로그인 · 조회 실패 | 별도 오류 상태 + 다시 시도. 0건 빈 화면이나 예시로 대체하지 않는다. |
+| 로그인 · 인증 만료(401) | 일반 조회 실패나 0건과 구분되는 인증 필요 상태를 보인다. 이전 사용자 기록은 즉시 화면에서 제거한다. 재인증은 이 문서 6절 Auth Entry와 기존 Shared Identity 흐름을 그대로 쓴다. 예시 데이터로 임의 전환하지 않는다. |
+| 로그아웃 · 계정 전환 | 이전 사용자 기록을 즉시 제거하고 새 상태로 다시 판정한다. |
+
+- 이전 계정의 늦은 응답, 로그아웃 뒤 캐시·지연 응답이 현재 사용자 화면에 표시되면 안 된다. 요청을 시작한 사용자와 현재 사용자가 다르면 그 응답을 저장하거나 렌더링하지 않고 버린다. 로그아웃·재로그인·인증 만료로 인증 세대가 바뀐 뒤 도착한 이전 세대 요청의 응답도 같은 방식으로 버린다. 인증 세대가 바뀌면(로그아웃·계정 전환·재로그인·인증 만료) 이전 세대의 캐시·저장된 응답도 함께 폐기하고, 새 세대 조회 결과만 표시한다.
+- 최근 기록은 finance-harness-be `docs/contracts/journal-filter-and-retrospective-v1.md`의 Journal list 계약을 재사용한다.
+  순서·사용자 범위·페이지 크기는 그 계약과 Finance Backend가 정하며, 이 절은 서버가 준 순서를 그대로 쓰고 최대 2건만 표시한다.
+  클라이언트는 재정렬하지 않는다.
+  읽기 API 계약 변경은 Finance Backend가 소유하고, 이 절은 API를 정하지 않는다.
+- Journal List / Detail의 Auth required 경계(이 문서 6절)를 약화하지 않는다.
+- 접근성: 빈 화면 CTA는 클릭과 키보드(Enter/Space)로 동작하고, 포커스 이동 후 스크린리더가
+  입력칸 이름을 읽을 수 있어야 한다. 7.2 계약을 따른다.
+- 비범위: 질문 입력·Review 실행 계약, Guest 화면 구성, 그래픽, API·백엔드 변경은 이 절이
+  바꾸지 않는다. 구현 추적: RPL-455.
+- 8절 Journal List/Detail API의 Deferred 상태는 이 절이 바꾸지 않으며, 실제 운영 연결 여부는 10절 원칙대로 owner contract 준비 여부를 별도로 확인한다.
+
 ## 7. Responsive and accessibility contract
 
 ### 7.1 Responsive
