@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "source": "frontmatter id (id|adr_id|decision_id|document_id) + record-folder filenames (adr/, decisions/, history/, decision-log.md)",
+  "documents": [
+    {
+      "id": "finance.contract.evidence-uncertainty-standard",
+      "type": "spec",
+      "status": "accepted",
+      "status_raw": "active",
+      "owner": "finance-harness",
+      "supersedes": [],
+      "superseded_by": [],
+      "path": "06-professional-standards/finance-evidence-and-uncertainty-standard.md",
+      "id_source": "frontmatter"
+    },
+    {
+      "id": "finance.contract.human-review-protocol",
+      "type": "spec",
+      "status": "accepted",
+      "status_raw": "active",
+      "owner": "finance-harness",
+      "supersedes": [],
+      "superseded_by": [],
+      "path": "06-professional-standards/finance-human-review-protocol.md",
+      "id_source": "frontmatter"
+    },
+    {
+      "id": "finance.contract.response-quality-rubric",
+      "type": "spec",
+      "status": "accepted",
+      "status_raw": "active",
+      "owner": "finance-harness",
+      "supersedes": [],
+      "superseded_by": [],
+      "path": "06-professional-standards/finance-response-quality-rubric.md",
+      "id_source": "frontmatter"
+    }
+  ]
+}
