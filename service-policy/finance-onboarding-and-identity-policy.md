@@ -103,13 +103,43 @@ Finance Product가 소유하는 범위는 다음과 같다.
 ```text
 - Finance Profile
 - Finance Product Onboarding 상태
-- Finance-specific Consent
+- Finance-specific Consent의 약관 내용·버전·적용 시점 (기록 저장은 3.3)
 - Finance-specific Role 또는 Access Context의 소유 경계
 ```
 
 Finance Product Onboarding은 Platform Account 생성이나 External Identity
 연결을 재구현하지 않는다. 기본 가입 완료가 Finance-specific Consent의
 획득이나 Finance Product Onboarding 완료를 자동으로 의미하지도 않는다.
+
+### 3.3 Finance 약관 동의 시점과 책임
+
+**Owner 결정(2026-12-23, RPL-559).** 구현 완료나 출시를 뜻하지 않는다.
+
+```text
+- 공통 계정을 만들 때는 공통 가입 조건만 확인한다. Finance 약관 동의를 받지 않는다.
+- Finance를 처음 이용할 때 Finance 전용 약관 동의를 받는다.
+- 이후 Finance에 접근할 때 동의 버전이 유효한지 확인한다. 유효하면 다시 묻지 않는다.
+- 동의가 없거나 재동의가 필요하면 Finance 이용만 제한한다. 계정과 다른 Product는
+  영향을 받지 않는다.
+- 동의만으로 Finance 이용 권한이 생기지 않는다. 이용 권한은 별도로 부여한다.
+- 다른 Product의 약관 동의를 Finance 동의로 인정하지 않는다.
+```
+
+- 약관 내용, 버전, 적용 시점과 Finance 이용 정책은 Finance가 정한다.
+- 동의 기록의 저장, 조회와 일관성은 Shared Identity가 맡는다.
+- 만 14세 연령 기준은 현행 법적 요건과 Finance 제품 정책을 구분해 검토한다.
+  미확인 기준을 확정된 법적 의무로 기록하지 않는다.
+
+저장 형식과 판정 순서는
+`harness-foundation-docs`의 인증 계약(`platform-v2-auth-contract.md`) 부록 R.5가
+정하며 여기서 복사하지 않는다.
+
+**작성 측 제안(미정, Owner 결정 아님).**
+
+- 연령 기준의 임시안은 만 14세 이상이다.
+- 연령 기준과, 연령 확인을 유효한 동의의 조건으로 요구할지는 Finance 약관을 적용하기
+  전에 정한다.
+- 공통 계정을 만들 때도 연령을 확인할지는 같은 부록 R.5의 미정 항목이다.
 
 ## 4. Kakao-first와 Provider-neutral 원칙
 
@@ -174,7 +204,8 @@ API 또는 Transaction 설계는 이 문서에서 확정하지 않는다.
 | stable accountId | Shared Identity |
 | Finance Profile | Finance Product |
 | Finance Product Onboarding 상태 | Finance Product |
-| Finance-specific Consent | Finance Product |
+| Finance-specific Consent의 약관 내용·버전·적용 시점·이용 정책 | Finance Product |
+| 제품별 동의 기록의 저장·조회·일관성 | Shared Identity |
 | Finance-specific Role / Access Context | Finance Product 경계 후보, 정확한 의미는 Open Decision |
 | Contact 검증 상태 | Shared Identity 논리적 소유 후보, 별도 Product Decision 필요 |
 

@@ -58,7 +58,8 @@ UI, 개인정보처리방침 또는 약관을 확정하지 않으며 법률 결�
 - 전화번호를 제공하지 않아도 Starter 이용을 막지 않는다.
 - 향후 혜택 또는 마케팅 가능성을 이유로 Contact 정보를 선수집하지 않는다.
 - Provider가 제공한 Contact는 제공 출처와 목적을 구분해 처리한다.
-- Finance-specific Consent는 기본 가입 완료와 별도로 관리한다.
+- Finance-specific Consent는 기본 가입 완료와 별도로 관리한다. 기본 가입이 아니라
+  Finance를 처음 이용할 때 받는다(finance-onboarding-and-identity-policy.md 3.3).
 ```
 
 수집 항목, 목적, 보유 상태, 삭제 및 외부 처리 기준은
