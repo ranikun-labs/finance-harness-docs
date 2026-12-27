@@ -194,6 +194,6 @@ Finance Harness는 투자 결정을 대신하지 않는다. 사용자가 자신�
 - [Finance Launch Experiment Values](../service-policy/finance-launch-experiment-values.md)
 - [AI Usage and Quota Policy](../service-policy/finance-ai-usage-and-quota-policy.md)
 - [Trial and Entitlement Policy](../service-policy/finance-trial-and-entitlement-policy.md)
-- [Growth and Monetization Validation Plan](finance-growth-and-monetization-validation-plan.md)
+- 성장·수익화 검증 계획은 비공개 정본(Confluence RLAB 53477399)으로 이전됨 (RPL-659)
 - [Finance User Data Policy](finance-user-data-policy.md)
 - [Finance Disclaimer and Copy Guide](finance-disclaimer-and-copy-guide.md)
