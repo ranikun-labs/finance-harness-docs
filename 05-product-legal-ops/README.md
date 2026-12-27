@@ -21,7 +21,7 @@ remains unassigned and is a future launch gate.
 | `finance-user-data-policy.md` | Internal user-data inventory, minimization, LLM transmission, logging, retention/deletion placeholders, and future-feature data gates. |
 | `finance-disclaimer-and-copy-guide.md` | Internal copy, disclaimer, CTA, marketing, personalization-wording, and public-copy gate baseline. |
 | `finance-product-marketing-context.md` | Canonical internal operational baseline for product positioning, target customer, healthy Retention, and decision-state context; it does not replace Product Policy. |
-| `finance-growth-and-monetization-validation-plan.md` | Canonical internal operational baseline for Free, Trial, analysis tier, pricing, and monetization validation; it does not mean an experiment has executed. |
+| 성장·수익화 검증 계획은 비공개 정본(Confluence RLAB 53477399)으로 이전됨 (RPL-659) | 공개 문서에서 제거됨. |
 | `finance-ops-monitoring-guide.md` | Internal monitoring, incident triage, release checks, evidence, deletion, LLM transmission, market-data, and copy-compliance operations baseline. |
 
 ## 3. Authority Hierarchy
@@ -141,5 +141,5 @@ approval.
 - `finance-user-data-policy.md`
 - `finance-disclaimer-and-copy-guide.md`
 - `finance-product-marketing-context.md`
-- `finance-growth-and-monetization-validation-plan.md`
+- 성장·수익화 검증 계획은 비공개 정본(Confluence RLAB 53477399)으로 이전됨 (RPL-659)
 - `finance-ops-monitoring-guide.md`

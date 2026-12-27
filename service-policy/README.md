@@ -78,8 +78,7 @@ Backend Architecture
 
 - [Finance Product Marketing Context](../05-product-legal-ops/finance-product-marketing-context.md) —
   Product Policy를 대체하지 않는 포지셔닝·Retention·후보 상태 context.
-- [Finance Growth and Monetization Validation Plan](../05-product-legal-ops/finance-growth-and-monetization-validation-plan.md) —
-  Experiment 실행 완료를 뜻하지 않는 Free·Trial·수익화 후보의 검증 계획.
+- 성장·수익화 검증 계획은 비공개 정본(Confluence RLAB 53477399)으로 이전됨 (RPL-659)
 
 위 문서의 수치 후보는 Product Policy가 아니라 Launch Experiment Candidate다.
 
